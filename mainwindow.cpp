@@ -1,8 +1,12 @@
 #include "mainwindow.h"
+#include "weerscherm.h"
 #include "./ui_mainwindow.h"
 #include <QLabel>
 #include <QPixmap>
 #include <QHBoxLayout>
+#include <QPushButton>
+#include <QStackedWidget>
+#include <QVBoxLayout>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -11,29 +15,52 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
 
 
-    // 1. Maak een container-widget en een layout aan
-    QWidget *container = new QWidget(this);
-    QHBoxLayout *layout = new QHBoxLayout(container);
+    // 1. Maak een QStackedWidget aan als hoofdinhoud
+    QStackedWidget *stack = new QStackedWidget(this);
 
+    //  bestaande startscherm
+    QWidget *startScherm = new QWidget(stack);
+    QVBoxLayout *startHoofdLayout = new QVBoxLayout(startScherm);
 
-    QLabel *icoonL = new QLabel(this);
+    QHBoxLayout *bovenLayout = new QHBoxLayout();
+    QLabel *icoonL = new QLabel(startScherm);
     QPixmap afbeelding("C:/Users/oskar/Downloads/mainscreen.png");
     icoonL->setPixmap(afbeelding.scaled(96, 96, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
-    QLabel *tekstL = new QLabel("Weather Q-app", this);
+    QLabel *tekstL = new QLabel("Weather Q-app", startScherm);
     QFont font = tekstL->font();
     font.setPointSize(16);
     font.setBold(true);
     tekstL->setFont(font);
 
-    // 4. Voeg ze allebei toe aan de layout en centreer het geheel
-    layout->addWidget(icoonL);
-    layout->addWidget(tekstL);
-    layout->setAlignment(Qt::AlignCenter);
+    bovenLayout->addWidget(icoonL);
+    bovenLayout->addWidget(tekstL);
+    bovenLayout->setAlignment(Qt::AlignCenter);
 
-    // 5. Zet de container als hoofdinhoud van je venster
-    setCentralWidget(container);
+    QPushButton *startKnop = new QPushButton("Open weerscherm", startScherm);
+    startKnop->setFixedWidth(180);
 
+    startHoofdLayout->addStretch();
+    startHoofdLayout->addLayout(bovenLayout);
+    startHoofdLayout->addSpacing(20);
+    startHoofdLayout->addWidget(startKnop, 0, Qt::AlignHCenter);
+    startHoofdLayout->addStretch();
+
+    // jouw nieuwe klasse
+    weerscherm *weerScherm = new weerscherm(stack);
+
+    stack->addWidget(startScherm);  // index 0
+    stack->addWidget(weerScherm);   // index 1
+
+    connect(startKnop, &QPushButton::clicked, this, [stack]() {
+        stack->setCurrentIndex(1);
+    });
+
+    connect(weerScherm, &weerscherm::terugGevraagd, this, [stack]() {
+        stack->setCurrentIndex(0);
+    });
+
+    setCentralWidget(stack);
 }
 
 MainWindow::~MainWindow()
