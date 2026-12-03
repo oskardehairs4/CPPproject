@@ -13,11 +13,12 @@ weerscherm::weerscherm(QWidget *parent)
     QVBoxLayout *hoofdLayout = new QVBoxLayout(this);
 
     // 1. Initialiseer Basisplaats met dummydata
-    Hasselt plaats; // gebruikt de default constructor met dummydata
+    Hasselt plaats;
 
     // 2. Maak het tabblad-widget en het eerste tabblad aan
     tabWidget = new QTabWidget(this);
-    tabWidget->setMaximumWidth(600);
+    tabWidget->setMaximumWidth(350);
+    tabWidget->setMaximumHeight(300);
 
     QWidget *basisTab = new QWidget(tabWidget);
     QVBoxLayout *tabLayout = new QVBoxLayout(basisTab);
@@ -34,7 +35,7 @@ weerscherm::weerscherm(QWidget *parent)
 
     tabWidget->addTab(basisTab, "Hasselt");
 
-    // 3. Terugknop onder de tabbladen
+    // Terugknop
     terugKnop = new QPushButton("Terug naar main", this);
     terugKnop->setFixedWidth(180);
 
