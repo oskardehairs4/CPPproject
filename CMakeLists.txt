@@ -26,6 +26,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         basisplaats.h basisplaats.cpp
         .gitignore
         weerscherm.h weerscherm.cpp
+        hasselt.h hasselt.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET CppProject APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR

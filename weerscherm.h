@@ -5,6 +5,7 @@
 
 class QLabel;
 class QPushButton;
+class QTabWidget;
 
 class weerscherm : public QWidget
 {
@@ -17,7 +18,10 @@ signals:
     void terugGevraagd();
 
 private:
-    QLabel *titelLabel;
+    QTabWidget *tabWidget;
+    QLabel *naamLabel;
+    QLabel *tempLabel;
+    QLabel *datumLabel;
     QPushButton *terugKnop;
 };
 
