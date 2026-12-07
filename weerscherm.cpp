@@ -12,10 +12,15 @@ weerscherm::weerscherm(QWidget *parent)
 {
     QVBoxLayout *hoofdLayout = new QVBoxLayout(this);
 
+    /* Vereiste 6: 6. useful and correct object composition (explain why)
+
+    De klasse weerscherm bevat minstens 1 child class van basisplaats (Hasselt) en kan dit object initialiseren
+    binnen deze klasse. */
+
     // 1. Initialiseer Basisplaats met dummydata
     Hasselt plaats;
 
-    // 2. Maak het tabblad-widget en het eerste tabblad aan
+    // Maak het tabblad-widget en het eerste tabblad aan
     tabWidget = new QTabWidget(this);
     tabWidget->setMaximumWidth(350);
     tabWidget->setMaximumHeight(300);
@@ -23,7 +28,7 @@ weerscherm::weerscherm(QWidget *parent)
     QWidget *basisTab = new QWidget(tabWidget);
     QVBoxLayout *tabLayout = new QVBoxLayout(basisTab);
 
-    // Let op: 'naam' is nu private; voeg getNaam() toe of toon een vaste dummytekst tot getNaam() bestaat
+    //
     naamLabel = new QLabel("Plaats: Hasselt", basisTab);
     tempLabel = new QLabel(QString("Temperatuur: 10 °C").arg(plaats.getTemperatuur()), basisTab);
     datumLabel = new QLabel(QString("Datum: 03 December 2026").arg(QString::fromStdString(plaats.getDatum())), basisTab);

@@ -7,6 +7,8 @@ class Zoutleeuw: public Basisplaats
 {
 public:
     Zoutleeuw();
+
+    std::string toonWeerSamenvatting() const override;
 };
 
 #endif // ZOUTLEEUW_H

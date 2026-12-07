@@ -14,6 +14,7 @@ public:
     Hasselt();
 
     int getKansOpRegen() const;
+    std::string toonWeerSamenvatting() const override;
 };
 
 #endif // HASSELT_H
