@@ -13,9 +13,12 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+ /* Vereiste 2: 2. useful and correct abstraction (explain why)
+  *
+  * Er is duidelijk een opslitsing in mijn main tussen design en implementatie en dit mainwindow wordt enkel design
+  * en vereenvoudiging van de logica zichtbaar.*/
 
-
-    // 1. Maak een QStackedWidget aan als hoofdinhoud
+    // Maak een QStackedWidget aan als hoofdinhoud
     QStackedWidget *stack = new QStackedWidget(this);
 
     //  bestaande startscherm

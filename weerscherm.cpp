@@ -17,7 +17,7 @@ weerscherm::weerscherm(QWidget *parent)
     De klasse weerscherm bevat minstens 1 child class van basisplaats (Hasselt) en kan dit object initialiseren
     binnen deze klasse. */
 
-    // 1. Initialiseer Basisplaats met dummydata
+    // dummy data op dit moment
     Hasselt plaats;
 
     // Maak het tabblad-widget en het eerste tabblad aan
