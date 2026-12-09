@@ -15,7 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
  /* Vereiste 2: 2. useful and correct abstraction (explain why)
   *
-  * Er is duidelijk een opslitsing in mijn main tussen design en implementatie en dit mainwindow wordt enkel design
+  * Er is duidelijk een opslitsing in mijn main tussen design en implementatie en in dit mainwindow wordt enkel design
   * en vereenvoudiging van de logica zichtbaar.*/
 
     // Maak een QStackedWidget aan als hoofdinhoud
@@ -27,7 +27,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     QHBoxLayout *bovenLayout = new QHBoxLayout();
     QLabel *icoonL = new QLabel(startScherm);
-    QPixmap afbeelding("C:/Users/oskar/Downloads/mainscreen.png");
+    QPixmap afbeelding(":/mainscreen.png");
     icoonL->setPixmap(afbeelding.scaled(96, 96, Qt::KeepAspectRatio, Qt::SmoothTransformation));
 
     QLabel *tekstL = new QLabel("Weather Q-app", startScherm);
@@ -49,7 +49,7 @@ MainWindow::MainWindow(QWidget *parent)
     startHoofdLayout->addWidget(startKnop, 0, Qt::AlignHCenter);
     startHoofdLayout->addStretch();
 
-    // jouw nieuwe klasse
+    // nieuwe klasse
     weerscherm *weerScherm = new weerscherm(stack);
 
     stack->addWidget(startScherm);  // index 0

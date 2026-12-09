@@ -15,7 +15,7 @@ private:
 
 /* Vereiste 7: 7. useful and correct base class
  *
- * De basisplaats klasse wordt gebruikt als de basis voor mijn weerklasse zoals Hasselt en Zoutleeuw en is dus een "foundiatonal klasse". */
+ * De basisplaats klasse wordt gebruikt als de basis voor weerklasses zoals Hasselt en Zoutleeuw en is dus een "foundiatonal klasse". */
 public:
     Basisplaats();
     virtual ~Basisplaats() = default; // virtuele destructor
@@ -24,8 +24,7 @@ public:
     std::string getDatum() const;
 /* Vereiste 9: 9. useful and correct virtual function
 
-    Deze functie toonWeerSamenvatting wordt override in de child klassen en krijgt daar een eigen invulling,
-    in deze klasse krijgt het geen body. */
+    Deze functie toonWeerSamenvatting wordt override in de child klassen en krijgt daar een eigen invulling. */
     virtual std::string toonWeerSamenvatting() const;
 };
 

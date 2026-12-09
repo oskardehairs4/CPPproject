@@ -8,5 +8,5 @@ int Hasselt::getKansOpRegen() const
 }
 
 std::string Hasselt::toonWeerSamenvatting() const {
-    return  "extra voor Hasselt";
+    return  "extra voor Hasselt" + std::to_string(kansOpRegen) + "regen %";
 }

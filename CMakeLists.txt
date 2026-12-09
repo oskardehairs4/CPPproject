@@ -19,6 +19,7 @@ set(PROJECT_SOURCES
         mainwindow.ui
 )
 
+
 if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
     qt_add_executable(CppProject
         MANUAL_FINALIZATION
@@ -27,7 +28,11 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         .gitignore
         weerscherm.h weerscherm.cpp
         hasselt.h hasselt.cpp
-        zoutleeuw.h zoutleeuw.cpp
+        zoutleeuw.h zoutleeuw.cpp)
+    qt_add_resources(CppProject "app_resources"
+        PREFIX "/"
+        FILES
+            mainscreen.png
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET CppProject APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
