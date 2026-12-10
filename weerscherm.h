@@ -2,6 +2,8 @@
 #define WEERSCHERM_H
 
 #include <QWidget>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
 
 class QLabel;
 class QPushButton;
@@ -16,12 +18,19 @@ public:
 
 signals:
     void terugGevraagd();
+private slots:
+    void haalWeerOp();
+    void verwerkWeerAntwoord(QNetworkReply *reply);
 
 private:
+    QNetworkAccessManager *netwerkManager;
+    QString apiKey;
+
     QTabWidget *tabWidget;
-    QLabel *naamLabel;
+    QLabel *titelLabel;
     QLabel *tempLabel;
-    QLabel *datumLabel;
+    QLabel *extraLabel;
+    QPushButton *verversKnop;
     QPushButton *terugKnop;
 };
 
