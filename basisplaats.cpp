@@ -1,7 +1,34 @@
 #include "basisplaats.h"
+#include <chrono>
+#include <ctime>
+#include <iomanip>
+#include <sstream>
 
+// code voor het verkrijgen van de datum van vandaag
+namespace {
+std::string huidigeDatumAlsString()
+{
+    auto nu = std::chrono::system_clock::now();
+    std::time_t tijdNu = std::chrono::system_clock::to_time_t(nu);
 
-Basisplaats::Basisplaats() {}
+    std::tm lokaleTijd{};
+#if defined(_WIN32)
+    localtime_s(&lokaleTijd, &tijdNu);
+#else
+    localtime_r(&tijdNu, &lokaleTijd);
+#endif
+
+    std::ostringstream oss;
+    oss << std::put_time(&lokaleTijd, "%Y-%m-%d");
+    return oss.str();
+}
+} // namespace
+
+Basisplaats::Basisplaats()
+    : naam("Onbekend")
+    , temperatuur(0)
+    , datum(huidigeDatumAlsString())
+{ }
 
 int Basisplaats::getTemperatuur() const
 {
