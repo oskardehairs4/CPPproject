@@ -9,11 +9,12 @@
 class Hasselt : public Basisplaats
 {
 private:
-    int kansOpRegen;
+    //int kansOpRegen;
+    double regenMm1u = 0.0;
 public:
     Hasselt();
 
-    int getKansOpRegen() const;
+    double getRegenMm1u() const;
     std::string toonWeerSamenvatting() const override;
 };
 

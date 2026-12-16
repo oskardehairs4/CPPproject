@@ -12,6 +12,7 @@
 
 weerscherm::weerscherm(QWidget *parent)
     : QWidget(parent)
+    , m_hasselt()
     , netwerkManager(new QNetworkAccessManager(this))
     , apiKey("05585b7d0eedaa00c2196cbf7d2119cd")
 {
@@ -28,17 +29,24 @@ weerscherm::weerscherm(QWidget *parent)
 
     // Extra lege tab (zonder data)
     QWidget *legeTab = new QWidget(tabWidget);
+    QVBoxLayout *legeLayout = new QVBoxLayout(legeTab);
+    legeLayout->addStretch();
 
     QWidget *hasseltTab = new QWidget(tabWidget);
     QVBoxLayout *tabLayout = new QVBoxLayout(hasseltTab);
 
-    QVBoxLayout *legeLayout = new QVBoxLayout(legeTab);
-    legeLayout->addStretch();
-
-
+    // Initiële weergave op basis van de geïnitialiseerde Hasselt-klasse
     titelLabel = new QLabel("Plaats: Hasselt", hasseltTab);
-    tempLabel = new QLabel("Temperatuur: nog niet opgehaald", hasseltTab);
-    extraLabel = new QLabel("Status: klik op Verversen", hasseltTab);
+    tempLabel = new QLabel(
+        QString("Temperatuur: %1 °C | Datum: %2")
+            .arg(m_hasselt.getTemperatuur())
+            .arg(QString::fromStdString(m_hasselt.getDatum())),
+        hasseltTab
+        );
+    extraLabel = new QLabel(
+        QString("Regen in mm: %1 mm").arg(m_hasselt.getRegenMm1u(), 0, 'f', 1),
+        hasseltTab
+    );
     verversKnop = new QPushButton("Verversen via OpenWeather", hasseltTab);
 
     tabLayout->addWidget(titelLabel);
@@ -98,13 +106,26 @@ void weerscherm::verwerkWeerAntwoord(QNetworkReply *reply)
     QJsonObject root = doc.object();
     QJsonObject mainObj = root.value("main").toObject();
     QJsonArray weatherArr = root.value("weather").toArray();
+    QJsonObject rainObj = root.value("rain").toObject();
 
     double temp = mainObj.value("temp").toDouble();
+    double regenMm1u = rainObj.value("1h").toDouble(0.0);
     QString beschrijving = weatherArr.isEmpty()
                                ? "Onbekend"
                                : weatherArr.first().toObject().value("description").toString();
 
+    // Als je setters op Hasselt/Basisplaats toevoegt, kan dit ook via m_hasselt:
+    // m_hasselt.setTemperatuur(qRound(temp));
+
     titelLabel->setText("Plaats: " + root.value("name").toString("Hasselt"));
-    tempLabel->setText(QString("Temperatuur: %1 °C").arg(temp, 0, 'f', 1));
-    extraLabel->setText("Weer: " + beschrijving);
+    tempLabel->setText(
+        QString("Temperatuur: %1 °C | Datum: %2")
+            .arg(temp, 0, 'f', 1)
+            .arg(QString::fromStdString(m_hasselt.getDatum()))
+        );
+    extraLabel->setText(
+        QString("Weer: %1 | Regen (1u): %2 mm")
+            .arg(beschrijving)
+            .arg(m_hasselt.getRegenMm1u(), 0, 'f', 1)
+        );
 }

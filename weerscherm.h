@@ -4,6 +4,7 @@
 #include <QWidget>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
+#include "hasselt.h"
 
 class QLabel;
 class QPushButton;
@@ -23,6 +24,7 @@ private slots:
     void verwerkWeerAntwoord(QNetworkReply *reply);
 
 private:
+    Hasselt m_hasselt;
     QNetworkAccessManager *netwerkManager;
     QString apiKey;
 

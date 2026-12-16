@@ -2,11 +2,11 @@
 
 Hasselt::Hasselt() {}
 
-int Hasselt::getKansOpRegen() const
+double Hasselt::getRegenMm1u() const
 {
-    return kansOpRegen;
+    return regenMm1u;
 }
 
 std::string Hasselt::toonWeerSamenvatting() const {
-    return  "extra voor Hasselt" + std::to_string(kansOpRegen) + "regen %";
+    return  "extra voor Hasselt" + std::to_string(regenMm1u) + "regen %";
 }
