@@ -2,12 +2,18 @@
 #define BASISPLAATS_H
 
 #include <string>
+/* Vereiste 44: 44. useful string class usage (c++ functionality)
+    in deze klasse, wordt meerdere malen std::string gebruikt voor variabelen zoals datum, naam en functies zoals getDatum. */
 
 class Basisplaats
 {
 /* Vereiste 3: 3. useful and correct encapsulation (explain why)
 
   de private data zoals naam, temperatuur zijn enkel toegankelijk vanuit deze klasse en kunnen enkel opgeroepen via public getters.*/
+
+/* Vereiste 31: 31. 31. useful member variabel
+
+    in deze klasse zijn variabelen zoals naam, temperatuur en datum nuttige member variabelen. */
 private:
     std::string naam;
     int temperatuur;

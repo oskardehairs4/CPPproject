@@ -24,6 +24,9 @@ std::string huidigeDatumAlsString()
 }
 } // namespace
 
+/* Vereiste 25: 25. member initialization in constructors (the stuff behind a colon)
+ * de basisplaats::Basisplaats() is een voorbeeld van member initialisatie
+*/
 Basisplaats::Basisplaats()
     : naam("Onbekend")
     , temperatuur(0)

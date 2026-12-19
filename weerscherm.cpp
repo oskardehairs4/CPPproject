@@ -10,6 +10,8 @@
 #include <QUrlQuery>
 #include <QVBoxLayout>
 
+/* Vereiste 28: 28. useful usage of "this" (if the code does not work without it)
+ * Bij de code "new QNetworkAccessManager(this)" is het keyword this noodzakelijk om te verwijzen naar het huidige object.*/
 weerscherm::weerscherm(QWidget *parent)
     : QWidget(parent)
     , m_hasselt()
@@ -17,10 +19,10 @@ weerscherm::weerscherm(QWidget *parent)
     , apiKey("05585b7d0eedaa00c2196cbf7d2119cd")
 {
 
-    /* Vereiste 6: 6. useful and correct object composition (explain why)
+/* Vereiste 6: 6. useful and correct object composition (explain why)
 
-    De klasse weerscherm bevat minstens 1 child class van basisplaats (Hasselt) en kan dit object initialiseren
-    binnen deze klasse. */
+De klasse weerscherm bevat minstens 1 child class van basisplaats (Hasselt) en kan dit object initialiseren
+binnen deze klasse. */
 
     QVBoxLayout *hoofdLayout = new QVBoxLayout(this);
 

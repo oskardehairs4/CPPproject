@@ -9,13 +9,16 @@
 class QLabel;
 class QPushButton;
 class QTabWidget;
-
+/* Vereiste 51: 51. useful Qt class (self made)
+ De klasse weerscherm erft van QWidget met Q_Object en is nodig voor visuele UI. */
 class weerscherm : public QWidget
 {
     Q_OBJECT
 
 public:
     explicit weerscherm(QWidget *parent = nullptr);
+/* Vereiste 52: 52. useful usage of signals/slots
+    terugGevraagd en haalWeerop zijn de signals en slots en zijn nodig voor afscherming code */
 
 signals:
     void terugGevraagd();

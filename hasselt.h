@@ -2,6 +2,10 @@
 #define HASSELT_H
 #include "basisplaats.h"
 
+/* Vereiste 13: 13. correct protections (for header files)
+ * ifndef, define en endif zijn aanwezig in deze childe klasse Hasselt
+ */
+
 /* Vereiste 4: 4. useful and correct inheritance (explain why)
  *
  Hasselt is een klasse die alle basisparameters van de parentklasse overneemt maar extra functionaliteit toevoegt. */

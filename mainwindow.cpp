@@ -24,6 +24,9 @@ MainWindow::MainWindow(QWidget *parent)
     //  bestaande startscherm
     QWidget *startScherm = new QWidget(stack);
     QVBoxLayout *startHoofdLayout = new QVBoxLayout(startScherm);
+/* Vereiste 56: 56. meaningful usage of a GUI (not just a screen that shows some text and a textfield)
+
+    GUI toont verschillende weerstatistieken zoals huidige temperatuur, weeromschrijving en neerslag. */
 
     QHBoxLayout *bovenLayout = new QHBoxLayout();
     QLabel *icoonL = new QLabel(startScherm);
@@ -54,7 +57,8 @@ MainWindow::MainWindow(QWidget *parent)
 
     stack->addWidget(startScherm);  // index 0
     stack->addWidget(weerScherm);   // index 1
-
+/* Vereiste 49: 49. useful usage of a lambda function
+ De 2 connect callbacks die stack->setCurrenrIndex aanroepen, zijn 2 voorbeelden van lambda functies*/
     connect(startKnop, &QPushButton::clicked, this, [stack]() {
         stack->setCurrentIndex(1);
     });
@@ -65,7 +69,9 @@ MainWindow::MainWindow(QWidget *parent)
 
     setCentralWidget(stack);
 }
-
+/* Vereiste 24: 24. at least 2 destructors
+    de code ~MainWindow() override de constructor en is een destructor, in basisplaats.cpp is er ook een destructor.
+*/
 MainWindow::~MainWindow()
 {
     delete ui;
