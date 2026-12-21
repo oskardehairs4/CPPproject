@@ -27,7 +27,7 @@ binnen deze klasse. */
     QVBoxLayout *hoofdLayout = new QVBoxLayout(this);
 
     tabWidget = new QTabWidget(this);
-    tabWidget->setMinimumSize(450, 260);
+    tabWidget->setMinimumSize(550, 350);
 
     // Extra lege tab (zonder data)
     QWidget *legeTab = new QWidget(tabWidget);
@@ -36,6 +36,10 @@ binnen deze klasse. */
 
     QWidget *hasseltTab = new QWidget(tabWidget);
     QVBoxLayout *tabLayout = new QVBoxLayout(hasseltTab);
+    // temperatuurgrafiek
+    hasseltGrafiek = new temperatuurGrafiek(hasseltTab);
+    hasseltGrafiek->setTemperaturen({4.5, 4.2, 4.0, 3.8, 4.1, 4.6, 5.0, 5.3, 5.5, 5.8, 5.6, 5.7});
+    tabLayout->addWidget(hasseltGrafiek);
 
     // Initiële weergave op basis van de geïnitialiseerde Hasselt-klasse
     titelLabel = new QLabel("Plaats: Hasselt", hasseltTab);
@@ -112,6 +116,8 @@ void weerscherm::verwerkWeerAntwoord(QNetworkReply *reply)
 
     double temp = mainObj.value("temp").toDouble();
     double regenMm1u = rainObj.value("1h").toDouble(0.0);
+
+    hasseltGrafiek->voegMetingToe(temp);
     QString beschrijving = weatherArr.isEmpty()
                                ? "Onbekend"
                                : weatherArr.first().toObject().value("description").toString();

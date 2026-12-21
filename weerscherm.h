@@ -5,6 +5,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include "hasselt.h"
+#include "temperatuurgrafiek.h"
 
 class QLabel;
 class QPushButton;
@@ -28,6 +29,7 @@ private slots:
 
 private:
     Hasselt m_hasselt;
+    temperatuurGrafiek *hasseltGrafiek = nullptr;
     QNetworkAccessManager *netwerkManager;
     QString apiKey;
 

@@ -18,14 +18,13 @@ MainWindow::MainWindow(QWidget *parent)
   * Er is duidelijk een opslitsing in mijn main tussen design en implementatie en in dit mainwindow wordt enkel design
   * en vereenvoudiging van de logica zichtbaar.*/
 
-    // Maak een QStackedWidget aan als hoofdinhoud
+    // QStackedWidget aan als hoofdinhoud
     QStackedWidget *stack = new QStackedWidget(this);
 
     //  bestaande startscherm
     QWidget *startScherm = new QWidget(stack);
     QVBoxLayout *startHoofdLayout = new QVBoxLayout(startScherm);
 /* Vereiste 56: 56. meaningful usage of a GUI (not just a screen that shows some text and a textfield)
-
     GUI toont verschillende weerstatistieken zoals huidige temperatuur, weeromschrijving en neerslag. */
 
     QHBoxLayout *bovenLayout = new QHBoxLayout();

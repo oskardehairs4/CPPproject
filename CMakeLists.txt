@@ -30,7 +30,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         .gitignore
         weerscherm.h weerscherm.cpp
         hasselt.h hasselt.cpp
-        zoutleeuw.h zoutleeuw.cpp)
+        zoutleeuw.h zoutleeuw.cpp
+        temperatuurgrafiek.h temperatuurgrafiek.cpp)
     qt_add_resources(CppProject "app_resources"
         PREFIX "/"
         FILES
