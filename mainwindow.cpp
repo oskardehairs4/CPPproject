@@ -25,7 +25,8 @@ MainWindow::MainWindow(QWidget *parent)
     QWidget *startScherm = new QWidget(stack);
     QVBoxLayout *startHoofdLayout = new QVBoxLayout(startScherm);
 /* Vereiste 56: 56. meaningful usage of a GUI (not just a screen that shows some text and a textfield)
-    GUI toont verschillende weerstatistieken zoals huidige temperatuur, weeromschrijving en neerslag. */
+    GUI toont verschillende weerstatistieken zoals huidige temperatuur, weeromschrijving en neerslag en
+    daarnaast wordt in de klasse temperatuurgrafiek Qpainter gebruikt voor het tekenen van de temperatuurgrafiek. */
 
     QHBoxLayout *bovenLayout = new QHBoxLayout();
     QLabel *icoonL = new QLabel(startScherm);

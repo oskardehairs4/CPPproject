@@ -26,7 +26,9 @@ void temperatuurGrafiek::voegMetingToe(double temperatuur)
     }
     update();
 }
-
+/* Vereiste 39: 39. at least 4 useful const references for functions
+ in deze functie paintEvent geven we al 1 functie parameter mee als const, namelijk QRectF plotRect. Daarnaast is QVector waarden ook 1
+ de klasse basisplaats en weerscherm bevatten respectievelijk, string nieuweNaam en QString tekst.*/
 void temperatuurGrafiek::paintEvent(QPaintEvent *event)
 {
     Q_UNUSED(event);
