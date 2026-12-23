@@ -49,8 +49,7 @@ binnen deze klasse. */
     QVBoxLayout *legeLayout2 = new QVBoxLayout(legeTab2);
     legeLayout2->addStretch();
 
-
-
+    // 1e tab met grafiek en data Hasselt
     QWidget *hasseltTab = new QWidget(tabWidget);
     QVBoxLayout *tabLayout = new QVBoxLayout(hasseltTab);
     // temperatuurgrafiek
@@ -82,7 +81,7 @@ binnen deze klasse. */
 
     tabWidget->addTab(zoutleeuwTab, "Zoutleeuw"); // als 2de tab
 
-    tabWidget->addTab(legeTab2, "Nieuwe plaats");
+    tabWidget->addTab(legeTab2, "Nieuwe plaats"); // 3de tab
 
     terugKnop = new QPushButton("Terug naar main", this);
     terugKnop->setFixedWidth(180);
@@ -111,6 +110,9 @@ void weerscherm::haalWeerOp()
 
     extraLabel->setText("Data ophalen...");
     netwerkManager->get(QNetworkRequest(url));
+
+    QNetworkReply *reply = netwerkManager->get(QNetworkRequest(url));
+    reply->setProperty("plaats", "Hasselt");
 }
 
 /* Vereiste 60: 60. a nice extra that you think that should deserve grading (stuff you put time in and is not rewarded by an item above)
@@ -169,8 +171,6 @@ void weerscherm::verwerkWeerAntwoord(QNetworkReply *reply)
                                ? "Onbekend"
                                : weatherArr.first().toObject().value("description").toString();
 
-    // Als je setters op Hasselt/Basisplaats toevoegt, kan dit ook via m_hasselt:
-    // m_hasselt.setTemperatuur(qRound(temp));
 
     titelLabel->setText("Plaats: " + root.value("name").toString("Hasselt"));
     tempLabel->setText(

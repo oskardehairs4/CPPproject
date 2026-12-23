@@ -18,6 +18,7 @@ private:
 public:
     Hasselt();
 
+
     double getRegenMm1u() const;
     void setRegenMm1u(double mm);
     std::string toonWeerSamenvatting() const override;
