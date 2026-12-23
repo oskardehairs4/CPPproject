@@ -25,6 +25,7 @@ signals:
     void terugGevraagd();
 private slots:
     void haalWeerOp();
+    void haalWeerOpZoutleeuw();
     void verwerkWeerAntwoord(QNetworkReply *reply);
 
 private:
@@ -39,6 +40,10 @@ private:
     QLabel *extraLabel;
     QPushButton *verversKnop;
     QPushButton *terugKnop;
+    QLabel *zoutleeuwNaamLabel = nullptr;
+    QLabel *zoutleeuwTempLabel = nullptr;
+    QLabel *zoutleeuwExtraLabel = nullptr;
+    QPushButton *zoutleeuwVerversKnop = nullptr;
 };
 
 #endif // WEERSCHERM_H

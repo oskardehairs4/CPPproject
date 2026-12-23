@@ -29,10 +29,27 @@ binnen deze klasse. */
     tabWidget = new QTabWidget(this);
     tabWidget->setMinimumSize(550, 350);
 
-    // Extra lege tab (zonder data)
-    QWidget *legeTab = new QWidget(tabWidget);
-    QVBoxLayout *legeLayout = new QVBoxLayout(legeTab);
-    legeLayout->addStretch();
+    // Tab Zoutleeuw
+    QWidget *zoutleeuwTab = new QWidget(tabWidget);
+    QVBoxLayout *zoutleeuwLayout = new QVBoxLayout(zoutleeuwTab);
+
+    zoutleeuwNaamLabel = new QLabel("Plaats: Zoutleeuw", zoutleeuwTab);
+    zoutleeuwTempLabel = new QLabel("Temperatuur: nog niet opgehaald", zoutleeuwTab);
+    zoutleeuwExtraLabel = new QLabel("Wind: -", zoutleeuwTab);
+    zoutleeuwVerversKnop = new QPushButton("Ververs Zoutleeuw", zoutleeuwTab);
+
+    zoutleeuwLayout->addWidget(zoutleeuwNaamLabel);
+    zoutleeuwLayout->addWidget(zoutleeuwTempLabel);
+    zoutleeuwLayout->addWidget(zoutleeuwExtraLabel);
+    zoutleeuwLayout->addWidget(zoutleeuwVerversKnop);
+    zoutleeuwLayout->addStretch();
+
+    // Fix voor 3de tab:
+    QWidget *legeTab2 = new QWidget(tabWidget);
+    QVBoxLayout *legeLayout2 = new QVBoxLayout(legeTab2);
+    legeLayout2->addStretch();
+
+
 
     QWidget *hasseltTab = new QWidget(tabWidget);
     QVBoxLayout *tabLayout = new QVBoxLayout(hasseltTab);
@@ -63,7 +80,9 @@ binnen deze klasse. */
 
     tabWidget->addTab(hasseltTab, "Hasselt");
 
-    tabWidget->addTab(legeTab, "Nieuw tabblad"); // als 2de tab
+    tabWidget->addTab(zoutleeuwTab, "Zoutleeuw"); // als 2de tab
+
+    tabWidget->addTab(legeTab2, "Nieuwe plaats");
 
     terugKnop = new QPushButton("Terug naar main", this);
     terugKnop->setFixedWidth(180);
@@ -77,6 +96,7 @@ binnen deze klasse. */
     connect(verversKnop, &QPushButton::clicked, this, &weerscherm::haalWeerOp);
     connect(netwerkManager, &QNetworkAccessManager::finished, this, &weerscherm::verwerkWeerAntwoord);
     connect(terugKnop, &QPushButton::clicked, this, &weerscherm::terugGevraagd);
+    connect(zoutleeuwVerversKnop, &QPushButton::clicked, this, &weerscherm::haalWeerOpZoutleeuw);
 }
 
 void weerscherm::haalWeerOp()
@@ -91,6 +111,27 @@ void weerscherm::haalWeerOp()
 
     extraLabel->setText("Data ophalen...");
     netwerkManager->get(QNetworkRequest(url));
+}
+
+/* Vereiste 60: 60. a nice extra that you think that should deserve grading (stuff you put time in and is not rewarded by an item above)
+    Deze functie/methode haalWeerOp haalt de weerdata op via een API key van openweathermap. Het zorgt ervoor dat mijn data reëel is en
+    wordt elke 10 minuten ververst dus vuia het drukken op knop in het tabblad */
+
+void weerscherm::haalWeerOpZoutleeuw()
+{
+    QUrl url("https://api.openweathermap.org/data/2.5/weather");
+    QUrlQuery query;
+    query.addQueryItem("q", "Zoutleeuw,BE");
+    query.addQueryItem("units", "metric");
+    query.addQueryItem("lang", "nl");
+    query.addQueryItem("appid", apiKey);
+    url.setQuery(query);
+
+    zoutleeuwExtraLabel->setText("Data ophalen...");
+
+    QNetworkRequest request(url);
+    QNetworkReply *reply = netwerkManager->get(request);
+    reply->setProperty("plaats", "Zoutleeuw");
 }
 
 void weerscherm::verwerkWeerAntwoord(QNetworkReply *reply)
@@ -108,14 +149,20 @@ void weerscherm::verwerkWeerAntwoord(QNetworkReply *reply)
         extraLabel->setText("Ongeldige JSON ontvangen.");
         return;
     }
-
     QJsonObject root = doc.object();
     QJsonObject mainObj = root.value("main").toObject();
     QJsonArray weatherArr = root.value("weather").toArray();
     QJsonObject rainObj = root.value("rain").toObject();
+    QString plaats = reply->property("plaats").toString();
+    if (plaats.isEmpty()) {
+        plaats = root.value("name").toString("Hasselt");
+    }
 
     double temp = mainObj.value("temp").toDouble();
     double regenMm1u = rainObj.value("1h").toDouble(0.0);
+    QJsonObject windObj = root.value("wind").toObject();
+    double windMs = windObj.value("speed").toDouble();
+    double windKmh = windMs * 3.6;
 
     hasseltGrafiek->voegMetingToe(temp);
     QString beschrijving = weatherArr.isEmpty()
@@ -136,4 +183,14 @@ void weerscherm::verwerkWeerAntwoord(QNetworkReply *reply)
             .arg(beschrijving)
             .arg(m_hasselt.getRegenMm1u(), 0, 'f', 1)
         );
+    if (plaats == "Zoutleeuw") {
+        zoutleeuwNaamLabel->setText("Plaats: " + root.value("name").toString("Zoutleeuw"));
+        zoutleeuwTempLabel->setText(QString("Temperatuur: %1 °C").arg(temp, 0, 'f', 1));
+        zoutleeuwExtraLabel->setText(
+            QString("Wind: %1 km/h | Weer: %2")
+                .arg(windKmh, 0, 'f', 1)
+                .arg(beschrijving)
+            );
+        return;
+    }
 }
