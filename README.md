@@ -21,8 +21,9 @@ Working build manual:
 - `tests_weer.cpp` — Qt Test unit tests
 
 ## Bouwen vanaf een schone machine (CLI)
+
 1. Repository klonen
-```bash
+'''bash
 git clone <URL_VAN_JOUW_GITHUB_REPO>
 cd CppProject
 2. CMake configureren
