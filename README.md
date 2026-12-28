@@ -23,15 +23,14 @@ Working build manual:
 ## Bouwen vanaf een schone machine (CLI)
 
 1. Repository klonen
-'''bash
-git clone <URL_VAN_JOUW_GITHUB_REPO>
-cd CppProject
+`git clone <URL_VAN_JOUW_GITHUB_REPO>`
+`cd CppProject`
 2. CMake configureren
-cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_PREFIX_PATH="C:/Qt/6.11.2/mingw_64"
+`cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_PREFIX_PATH="C:/Qt/6.11.2/mingw_64"`
 3. Applicatie en tests bouwen
-cmake --build build --target CppProject
-cmake --build build --target WeerTests
+`cmake --build build --target CppProject`
+`cmake --build build --target WeerTests`
 4. Unit tests
-ctest --test-dir build --output-on-failure
+`ctest --test-dir build --output-on-failure`
 5. Applicatie starten
 Start build/CppProject
