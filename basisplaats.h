@@ -2,6 +2,7 @@
 #define BASISPLAATS_H
 
 #include <string>
+#include <cstdint>
 /* Vereiste 44: 44. useful string class usage (c++ functionality)
     in deze klasse, wordt meerdere malen std::string gebruikt voor variabelen zoals datum, naam en functies zoals getDatum. */
 
@@ -16,7 +17,7 @@ class Basisplaats
     in deze klasse zijn variabelen zoals naam, temperatuur en datum nuttige member variabelen. */
 private:
     std::string naam;
-    int temperatuur;
+    std::uint8_t temperatuur;
     std::string datum; // mss andere type gebruiken
 
 /* Vereiste 7: 7. useful and correct base class
@@ -29,8 +30,8 @@ public:
     int getTemperatuur() const;
     std::string getDatum() const;
 /* Vereiste 9: 9. useful and correct virtual function
-
     Deze functie toonWeerSamenvatting wordt override in de child klassen en krijgt daar een eigen invulling. */
+
     virtual std::string toonWeerSamenvatting() const;
 };
 

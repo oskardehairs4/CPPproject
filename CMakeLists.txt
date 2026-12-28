@@ -31,7 +31,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         weerscherm.h weerscherm.cpp
         hasselt.h hasselt.cpp
         zoutleeuw.h zoutleeuw.cpp
-        temperatuurgrafiek.h temperatuurgrafiek.cpp)
+        temperatuurgrafiek.h temperatuurgrafiek.cpp
+        )
     qt_add_resources(CppProject "app_resources"
         PREFIX "/"
         FILES
@@ -73,6 +74,20 @@ set_target_properties(CppProject PROPERTIES
     MACOSX_BUNDLE TRUE
     WIN32_EXECUTABLE TRUE
 )
+
+enable_testing()
+find_package(Qt6 REQUIRED COMPONENTS Test)
+
+add_executable(WeerTests
+    tests_weer.cpp
+    basisplaats.h basisplaats.cpp
+    hasselt.h hasselt.cpp
+    zoutleeuw.h zoutleeuw.cpp
+)
+
+target_include_directories(WeerTests PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_link_libraries(WeerTests PRIVATE Qt6::Test)
+add_test(NAME WeerTests COMMAND WeerTests)
 
 include(GNUInstallDirs)
 install(TARGETS CppProject

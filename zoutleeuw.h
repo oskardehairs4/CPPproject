@@ -10,5 +10,10 @@ public:
 
     std::string toonWeerSamenvatting() const override;
 };
-
+/* Vereiste 33: 33. correct usage of inline function
+    Dit is een zuivere conversie functie en kan makkelijk door andere cpp bestanden include worden. */
+inline double msNaarKmh(double windMs)
+{
+    return windMs * 3.6;
+}
 #endif // ZOUTLEEUW_H

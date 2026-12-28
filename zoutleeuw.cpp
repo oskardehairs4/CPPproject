@@ -3,5 +3,6 @@
 Zoutleeuw::Zoutleeuw() {}
 
 std::string Zoutleeuw::toonWeerSamenvatting() const {
-    return  "extra";
+    return  "Zoutleeuw geen extra";
 }
+

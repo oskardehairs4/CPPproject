@@ -31,15 +31,19 @@ private slots:
 private:
     Hasselt m_hasselt;
     temperatuurGrafiek *hasseltGrafiek = nullptr;
-    QNetworkAccessManager *netwerkManager;
+    QNetworkAccessManager *netwerkManager = nullptr;
     QString apiKey;
 
+/* Vereiste 46: 46. useful usage of nullptr
+    Het is nuttig om meteen nullptr te gebruiken bij deze pointers-initialisatie zoals titellabel en templabel enzovoort,
+    dit is handig wanneer het label of button nog geen adres heeft.*/
+
     QTabWidget *tabWidget;
-    QLabel *titelLabel;
-    QLabel *tempLabel;
-    QLabel *extraLabel;
-    QPushButton *verversKnop;
-    QPushButton *terugKnop;
+    QLabel *titelLabel = nullptr;
+    QLabel *tempLabel = nullptr;
+    QLabel *extraLabel = nullptr;
+    QPushButton *verversKnop = nullptr;
+    QPushButton *terugKnop = nullptr;
     QLabel *zoutleeuwNaamLabel = nullptr;
     QLabel *zoutleeuwTempLabel = nullptr;
     QLabel *zoutleeuwExtraLabel = nullptr;
