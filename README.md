@@ -21,8 +21,7 @@ Working build manual:
 - `tests_weer.cpp` — Qt Test unit tests
 
 ## Bouwen vanaf een schone machine (CLI)
-
-### 1. Repository klonen
+1. Repository klonen
 ```bash
 git clone <URL_VAN_JOUW_GITHUB_REPO>
 cd CppProject
