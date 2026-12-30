@@ -8,7 +8,7 @@ class Zoutleeuw: public Basisplaats
 public:
     Zoutleeuw();
 
-    std::string toonWeerSamenvatting() const override;
+    std::string toonWeerSamenvatting(bool toonDatum=true) const override;
 };
 /* Vereiste 33: 33. correct usage of inline function
     Dit is een zuivere conversie functie en kan makkelijk door andere cpp bestanden include worden. */

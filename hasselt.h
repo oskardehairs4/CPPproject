@@ -27,7 +27,7 @@ public:
 
     double getRegenMm1u() const;
     void setRegenMm1u(double mm);
-    std::string toonWeerSamenvatting() const override;
+    std::string toonWeerSamenvatting(bool toonDatum= true) const override;
 };
 
 #endif // HASSELT_H

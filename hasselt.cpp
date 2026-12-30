@@ -21,6 +21,6 @@ void Hasselt::setRegenMm1u(double mm)
     regenMm1u = mm;
 }
 
-std::string Hasselt::toonWeerSamenvatting() const {
+std::string Hasselt::toonWeerSamenvatting(bool toonDatum) const {
     return  "extra voor Hasselt" + std::to_string(regenMm1u) + "regen %";
 }
