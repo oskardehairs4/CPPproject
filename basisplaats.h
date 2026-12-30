@@ -32,7 +32,7 @@ public:
 /* Vereiste 9: 9. useful and correct virtual function
     Deze functie toonWeerSamenvatting wordt override in de child klassen en krijgt daar een eigen invulling. */
 
-    virtual std::string toonWeerSamenvatting() const;
+    virtual std::string toonWeerSamenvatting(bool toonDatum = true) const;
 };
 
 #endif // BASISPLAATS_H

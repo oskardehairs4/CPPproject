@@ -63,8 +63,12 @@ void TestWeer::windConversieNaarKmh()
     QCOMPARE(msNaarKmh(0.0), 0.0);
     QVERIFY(qFuzzyCompare(msNaarKmh(5.0), 18.0));
 }
+/* Vereiste 5: 5. useful and correct polymorphism (explain why)
+Deze functie dynamischPolyformiseWerkt gebruiken we de pointers Basisplaats* naar zowel Hasselt als Zoutleeuw, om een ander gedrag
+te vertonen afhankelijk van type childklasse.  */
+
 /* Vereiste 27: 27. useful proven (dynamic) polymorphism
- In deze functie roepen we via een ponter naar de basisklasse (basisplaats*) aan en zal C++ tijdens het runnen van de
+In deze functie roepen we via een ponter naar de basisklasse (basisplaats*) aan en zal C++ tijdens het runnen van de
 functie kiezen of het versie van Hasselt of Zoutleeuw wordt uitgevoerd. */
 void TestWeer::dynamischPolyformismeWerkt()
 {

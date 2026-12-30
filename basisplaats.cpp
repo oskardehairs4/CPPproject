@@ -43,6 +43,12 @@ std::string Basisplaats::getDatum() const
     return datum;
 }
 
-std::string Basisplaats::toonWeerSamenvatting() const {
-    return naam + " (" + datum + "): " + std::to_string(temperatuur) + "°C";
+/* Vereiste 30: 30. default values in function definition
+  De variabel toonDatum in toonWeerSamenvatting is een default value, die ook al geschreven is in de header file.*/
+
+std::string Basisplaats::toonWeerSamenvatting(bool toonDatum) const {
+    if (toonDatum) {
+        return naam + " (" + datum + "): " + std::to_string(temperatuur) + "°C";}
+    else{
+        return "geen datum gevonden";}
 }
